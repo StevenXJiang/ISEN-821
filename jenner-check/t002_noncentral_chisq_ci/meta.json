@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_noncentral_chisq_ci",
+  "source_file": "Noncchi.sas",
+  "source_blob_sha": "c473acdc9578c6e35a7dd7e2aa098b5c5be87c92",
+  "source_commit": "aa0bd018a4fa3f8b10b45f8d22d6a5b32bec6413",
+  "notes": "Their cards data and statements run as written; only the stray 'SYNTAX:' prose line before the DATA step was dropped."
+}

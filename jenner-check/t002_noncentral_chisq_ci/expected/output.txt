@@ -1,0 +1,6 @@
+                                                   The Jenner System               07:07 Sunday, December 13, 2026     1
+
+                           Obs     chi    df    conf    prlow    prupp     ncplow     ncpupp
+
+                            1     17.3     3    0.95    0.975    0.025    3.39170    35.0140
+
