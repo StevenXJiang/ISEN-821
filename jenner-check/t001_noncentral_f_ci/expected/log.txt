@@ -1,0 +1,48 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*
+5          This file produces a confidence interval for the noncentrality
+6          parameter of the noncentral F distribution.
+7          The required input rows must contain the F-ratio value, df1, df2,
+8          and desired confidence level.
+9          An example input row is given in the line below "cards;".
+10         The last five parameters in the output are the lower limit (ncplow)
+11         and upper limit (ncpupp) of the noncentrality parameter,
+12         plus r-squared and its lower and upper CI limits.
+13         */
+14         data x;
+15          input  F df1 df2 conf;
+16           prlow = 1-(1-conf)/2;
+17           prupp = (1-conf)/2;
+18            ncplow = MAX(0,fnonct (F,df1,df2,prlow));
+19            ncpupp = MAX(0,fnonct (F,df1,df2,prupp));
+20             rsq = df1 * F / (df2 + df1 * F);
+21             rsqlow = ncplow / (ncplow + df1 + df2 + 1);
+22             rsqupp = ncpupp / (ncpupp + df1 + df2 + 1);
+23             cards;
+27         ;
+
+NOTE: The data set WORK.X has 3 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+28         proc print;
+29
+30         run;
+
+NOTE: There were 3 observations read from the data set WORK.X.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31
+32         /*
+33         Output looks like this:
+34         Obs    F   df1 df2 conf prlow prupp  ncplow  ncpupp   rsq    rsqlow  rsqupp
+35          1  92.901  3  461  0.9  0.95  0.05 217.414 342.520 0.37678 0.31860 0.42416
+36         */

@@ -1,0 +1,43 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*
+5          This file produces a confidence interval for the noncentrality
+6          parameter of a noncentral chi-square distribution.
+7          The required input rows must contain the chi-square value, df,
+8          and desired confidence level.
+9          An example input row is given in the line below "cards;".
+10         The last two parameters in the output are the lower limit (ncplow)
+11         and upper limit (ncpupp) of the noncentrality parameter.
+12         */
+13         data x;
+14          input  chi df conf;
+15           prlow = 1-(1-conf)/2;
+16           prupp = (1-conf)/2;
+17            ncplow = MAX(0,cnonct (chi,df,prlow));
+18            ncpupp = MAX(0,cnonct (chi,df,prupp));
+19             cards;
+21         ;
+
+NOTE: The data set WORK.X has 1 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+22         proc print;
+23
+24         run;
+
+NOTE: There were 1 observations read from the data set WORK.X.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26         /*Output looks like this:
+27              Obs     chi    df    conf    prlow    prupp     ncplow     ncpupp
+28               1     17.3     3    0.95    0.975    0.025    3.39170    35.0140
+29         */

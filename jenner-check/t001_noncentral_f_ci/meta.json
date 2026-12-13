@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_noncentral_f_ci",
+  "source_file": "NoncF2.sas",
+  "source_blob_sha": "b104d95f726d77411e746fd4bbe8a253ec227e30",
+  "source_commit": "aa0bd018a4fa3f8b10b45f8d22d6a5b32bec6413",
+  "notes": "Their cards data and statements run as written; only the stray 'SYNTAX:' prose line before the DATA step was dropped."
+}
